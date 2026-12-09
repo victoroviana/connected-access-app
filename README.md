@@ -1,19 +1,18 @@
-# 📱 Connected Access — Mobile App (React Native & Expo)
+# 📱 Sollus Access - Escola — Mobile App (React Native & Expo)
 
 <p align="center">
-  <img src="static/images/escola-icon.png" width="120" height="120" alt="Connected Access Logo" />
+  <img src="docs/screenshots/icone.png" width="120" height="120" alt="Ícone do Sollus Access - Escola" />
 </p>
 
 <p align="center">
-  <b>Aplicativo mobile corporativo e educacional para monitoramento em tempo real de acessos, catracas, notificações push e comunicados institucionais para pais e responsáveis.</b>
+  <b>Aplicativo para pais e responsáveis acompanharem, pelo celular, o dia a dia do aluno na escola: entradas e saídas, agenda, avisos e liberação de saída.</b>
 </p>
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=app.sollus.access&hl=pt_BR"><img src="https://img.shields.io/badge/Google%20Play-Sollus%20Access%20--%20Escola-3DDC84?logo=googleplay&logoColor=white" alt="Disponível no Google Play" /></a>
   <img src="https://img.shields.io/badge/React%20Native-0.81.5-61DAFB?logo=react" alt="React Native" />
   <img src="https://img.shields.io/badge/Expo-54-000020?logo=expo" alt="Expo" />
   <img src="https://img.shields.io/badge/Supabase-Database%20%26%20RPC-3ECF8E?logo=supabase" alt="Supabase" />
-  <img src="https://img.shields.io/badge/iOS-Supported-000000?logo=apple" alt="iOS" />
-  <img src="https://img.shields.io/badge/Android-Supported-3DDC84?logo=android" alt="Android" />
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="License" />
 </p>
 
@@ -21,18 +20,44 @@
 
 ## 🚀 Visão Geral
 
-O **Connected Access** é um aplicativo móvel moderno desenvolvido em **React Native** com **Expo 54** e backend em **Supabase**. O app permite que responsáveis acompanhem instantaneamente as entradas e saídas de dependentes em escolas, faculdades ou condomínios integrados ao ecossistema Connected.
+O **Sollus Access - Escola** está publicado no [Google Play](https://play.google.com/store/apps/details?id=app.sollus.access&hl=pt_BR) e funciona com escolas que usam o controle de acesso Sollus Access. A secretaria entrega o código da escola, o usuário e uma senha inicial; no primeiro acesso o responsável cria a própria senha.
 
-### 🌟 Principais Funcionalidades
+> **Sobre este repositório:** o código aqui é o da primeira versão do aplicativo, publicado com o nome genérico "Connected Access" e sem credenciais. As telas abaixo são da versão atual da loja (novembro de 2026), que já tem funções que este código ainda não traz, como agenda, calendário escolar, convites de eventos e perfis por escola. Todos os nomes e dados das imagens são de exemplo.
 
-- 🔐 **Autenticação Segura & Multi-Unidade**: Login rápido por código de instituição (`schoolCode`), e-mail/matrícula e senha criptografada via hash.
-- 👆 **Biometria Nativa**: Suporte a FaceID / TouchID / Biometrics (`expo-local-authentication`) para login instantâneo.
-- 🔔 **Notificações Push em Tempo Real**: Alertas de entrada/saída na catraca, avisos de saída antecipada e comunicados escolares via `expo-notifications` (FCM/APNs).
-- 📋 **Timeline & Histórico de Acessos**: Visualização cronológica de passagens pela portaria/catraca com status, horários e fotos de confirmação.
-- 🚪 **Liberação Remota de Acesso**: Solicitação de saída antecipada de alunos com código temporário e expiração automática.
-- 💬 **Central de Mensagens e Comunicados**: Caixa de entrada de comunicados institucionais com marcação de leitura e modais de detalhe.
-- 🌓 **Suporte a Dark Mode / Light Mode**: Alternância dinâmica de temas com persistência via `AsyncStorage`.
-- 👨‍👩‍👧‍👦 **Gestão de Múltiplos Dependentes**: Alternância intuitiva entre filhos/dependentes com cards dedicados por perfil.
+## 📸 Telas da versão atual
+
+<p align="center">
+  <img src="docs/screenshots/tela-01.png" width="24%" alt="Entradas e saídas do aluno" />
+  <img src="docs/screenshots/tela-02.png" width="24%" alt="Aulas do dia e provas da semana" />
+  <img src="docs/screenshots/tela-03.png" width="24%" alt="Calendário escolar com provas e eventos" />
+  <img src="docs/screenshots/tela-04.png" width="24%" alt="Liberação de saída para outra pessoa" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/tela-05.png" width="24%" alt="QR da liberação de saída" />
+  <img src="docs/screenshots/tela-06.png" width="24%" alt="Avisos da escola" />
+  <img src="docs/screenshots/tela-07.png" width="24%" alt="Convites dos eventos da escola" />
+  <img src="docs/screenshots/tela-08.png" width="24%" alt="Tema escuro" />
+</p>
+
+### 🌟 O que o aplicativo faz hoje
+
+- 🚪 **Entradas e saídas**: mostra se o aluno está na escola, a hora e o local de cada passagem, com histórico por período e troca rápida entre filhos.
+- 📅 **Agenda**: aulas do dia e da semana e calendário escolar com provas, trabalhos, reuniões, passeios, feriados e recessos.
+- 🛡️ **Liberação de saída**: o responsável autoriza outra pessoa a buscar o aluno, com data, horário e número de usos, e envia um QR que só vale no horário combinado.
+- 🔔 **Avisos e eventos**: recados da escola separados entre lidos e não lidos, e convites de eventos com QR para a entrada.
+- 👥 **Perfis por escola**: a escola escolhe o que cada professor e cada família pode usar; o gestor tem leitor de QR para portarias sem equipamento.
+- 🔐 **Segurança e privacidade**: cada responsável vê apenas os alunos ligados a ele, com abertura por digital ou rosto e tema claro e escuro.
+
+### 🧩 O que está no código deste repositório
+
+- 🔐 **Login por escola**: código da instituição (`schoolCode`), usuário e senha com hash.
+- 👆 **Biometria**: FaceID, TouchID e digital com `expo-local-authentication`.
+- 🔔 **Notificações push**: alertas de entrada e saída na catraca e comunicados, com `expo-notifications` (FCM/APNs).
+- 📋 **Histórico de acessos**: passagens pela portaria em ordem cronológica, com status e horário.
+- 🚪 **Liberação de saída**: solicitação de saída antecipada com código temporário e expiração automática.
+- 💬 **Mensagens e comunicados**: caixa de entrada com marcação de leitura.
+- 🌓 **Tema claro e escuro**: preferência guardada no `AsyncStorage`.
+- 👨‍👩‍👧‍👦 **Vários dependentes**: troca entre filhos com um toque.
 
 ---
 
@@ -54,7 +79,8 @@ O **Connected Access** é um aplicativo móvel moderno desenvolvido em **React N
 ## 📁 Estrutura do Projeto
 
 ```text
-connected_access_app/
+connected-access-app/
+├── docs/screenshots/           # Ícone e telas da versão publicada na loja
 ├── assets/                     # Ícones, splash screens e assets de build
 ├── static/                     # Imagens e ícones de notificação
 ├── src/
